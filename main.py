@@ -8,7 +8,7 @@ import requests
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Get Allegro prices based on a search query (product name)")
-    parser.add_argument('-c', '--config', help='Select path to your YAML configuration file.', default="../config.yml", type=str)
+    parser.add_argument('-c', '--config', help='Select path to your YAML configuration file.', default="config.yml", type=str)
     parser.add_argument('-d', '--DB', help='Select path to the result DB. If not set prints the result in CMD', default="cmd", type=str)
     parser.add_argument('--debug', help='Enable debuging mode.', action='store_true')
     parser.add_argument('-p', '--product', help='Add product name, only one at a time. For multiple use the csv file option', type=str)
@@ -25,7 +25,7 @@ if __name__ == "__main__":
 
 
     apiKey = str(config.get('apiKey'))
-
+    debugMode = args.debug
 
     if args.product is None and args.csv is None:
         print("Include product name(s)!")
